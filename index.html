@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Финансовая модель — AI + Smart Band</title>
+
+<style>
+    /* Base */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: "Inter", Arial, sans-serif;
+        background: #f5f6ff;
+        color: #2b2b3d;
+        line-height: 1.7;
+        padding-top: 90px;
+    }
+
+    /* Top Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        backdrop-filter: blur(12px);
+        background: rgba(255,255,255,0.7);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        z-index: 999;
+        padding: 14px 40px;
+        display: flex;
+        gap: 22px;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #4f52d9;
+        padding: 8px 14px;
+        border-radius: 12px;
+        transition: .25s;
+    }
+
+    nav a:hover {
+        background: #e6e7ff;
+        color:#2d31c6;
+    }
+
+    /* Header */
+    header {
+        text-align: center;
+        padding: 40px 20px;
+    }
+    header h1 {
+        font-size: 40px;
+        font-weight: 800;
+        background: linear-gradient(90deg, #6c73ff, #b38bff);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    /* Section card style */
+    .section {
+        width: 90%;
+        max-width: 950px;
+        margin: 30px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 22px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+        animation: fadeUp .7s ease forwards;
+        opacity:0;
+    }
+    @keyframes fadeUp {
+        from {opacity:0; transform: translateY(20px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+
+    h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #5a61ff;
+        margin-bottom: 16px;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 15px;
+    }
+
+    th, td {
+        border: 1px solid #e6e8ff;
+        padding: 12px 14px;
+        text-align: left;
+    }
+
+    th {
+        background: #eff0ff;
+        font-weight: 700;
+    }
+
+</style>
+
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#assumptions">Допущения</a>
+    <a href="#revenue">Выручка</a>
+    <a href="#costs">Издержки</a>
+    <a href="#unit">Unit-экономика</a>
+    <a href="#forecast">Прогноз</a>
+    <a href="#breakeven">Безубыточность</a>
+</nav>
+
+<header>
+    <h1>Финансовая модель проекта</h1>
+</header>
+
+<!-- Sections -->
+<div class="section" id="assumptions">
+<h2>Основные допущения</h2>
+<table>
+<tr><th>Параметр</th><th>Значение</th><th>Комментарий</th></tr>
+<tr><td>B2B подписка</td><td>3 000–4 000 ₽</td><td>за сотрудника / мес</td></tr>
+<tr><td>B2C подписка</td><td>5 000 ₽</td><td>пользователь / мес</td></tr>
+<tr><td>Себестоимость браслета</td><td>2 800 ₽</td><td>производство</td></tr>
+<tr><td>Цена браслета B2B</td><td>7 900 ₽</td><td>опт</td></tr>
+<tr><td>Цена браслета B2C</td><td>9 900 ₽</td><td>розница</td></tr>
+<tr><td>CAC</td><td>15 000 ₽</td><td>на организацию</td></tr>
+<tr><td>LTV</td><td>60 000 ₽</td><td>в среднем</td></tr>
+<tr><td>Маржинальность</td><td>≈65%</td><td></td></tr>
+<tr><td>ROI</td><td>≈300%</td><td></td></tr>
+</table>
+</div>
+
+<div class="section" id="revenue">
+<h2>Модель выручки</h2>
+<table>
+<tr><th>Поток</th><th>Формула</th><th>Основа</th></tr>
+<tr><td>B2B подписка</td><td>Кол-во × 3–4 тыс ₽</td><td>MRR</td></tr>
+<tr><td>B2C подписка</td><td>Кол-во × 5 000 ₽</td><td>MRR</td></tr>
+<tr><td>Браслеты B2B</td><td>Кол-во × 7 900 ₽</td><td>Опт</td></tr>
+<tr><td>Браслеты B2C</td><td>Кол-во × 9 900 ₽</td><td>Розница</td></tr>
+</table>
+</div>
+
+<div class="section" id="costs">
+<h2>Структура расходов</h2>
+<table>
+<tr><th>Категория</th><th>%</th></tr>
+<tr><td>Разработка</td><td>30%</td></tr>
+<tr><td>ФОТ</td><td>15%</td></tr>
+<tr><td>Производство браслетов</td><td>18%</td></tr>
+<tr><td>Маркетинг и продажи</td><td>12%</td></tr>
+<tr><td>Операционные расходы</td><td>15%</td></tr>
+<tr><td>Прочее</td><td>10%</td></tr>
+</table>
+</div>
+
+<div class="section" id="unit">
+<h2>Unit-экономика (B2B)</h2>
+<table>
+<tr><th>Метрика</th><th>Значение</th></tr>
+<tr><td>Себестоимость браслета</td><td>2 800 ₽</td></tr>
+<tr><td>Цена браслета</td><td>7 900 ₽</td></tr>
+<tr><td>Маржа</td><td>~65%</td></tr>
+<tr><td>CAC</td><td>15 000 ₽</td></tr>
+<tr><td>LTV</td><td>60 000 ₽</td></tr>
+<tr><td>LTV/CAC</td><td>4 : 1</td></tr>
+<tr><td>ROI</td><td>~300%</td></tr>
+</table>
+</div>
+
+<div class="section" id="forecast">
+<h2>Финансовый прогноз</h2>
+<table>
+<tr><th>Год</th><th>Выручка (млн ₽)</th><th>Прибыль (млн ₽)</th></tr>
+<tr><td>2026</td><td>62</td><td>18</td></tr>
+<tr><td>2027</td><td>178</td><td>52</td></tr>
+<tr><td>2028</td><td>540</td><td>180</td></tr>
+<tr><td>2029</td><td>1 240</td><td>560</td></tr>
+</table>
+</div>
+
+<div class="section" id="breakeven">
+<h2>Точка безубыточности</h2>
+<p><strong>Окупаемость:</strong> конец 2026</p>
+<p><strong>Минимальная выручка:</strong> ~120 млн ₽ / год</p>
+<p><strong>Ключевое:</strong> удержание B2B + снижение CAC</p>
+</div>
+
+</body>
+</html>
